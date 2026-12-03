@@ -544,7 +544,7 @@ export function Chrome({ chapter }: { chapter?: string }) {
     <AbsoluteFill style={{ pointerEvents: "none", opacity: o }}>
       <div style={{ position: "absolute", left: 64, top: 52, display: "flex", alignItems: "center", gap: 14 }}>
         <LogoMark size={36} />
-        <span style={{ fontFamily: SANS, fontWeight: 700, fontSize: 28, letterSpacing: "-0.03em", color: C.fg }}>elvarq</span>
+        <span style={{ fontFamily: SANS, fontWeight: 700, fontSize: 28, letterSpacing: "-0.03em", color: C.fg }}>Elvarq</span>
       </div>
       {chapter && (
         <div style={{ position: "absolute", right: 64, top: 60, fontFamily: MONO, fontSize: 19, letterSpacing: "0.2em", textTransform: "uppercase", color: C.faint }}>

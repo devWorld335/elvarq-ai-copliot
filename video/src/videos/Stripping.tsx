@@ -192,7 +192,7 @@ function Inspector() {
     <AbsoluteFill style={{ alignItems: "center", paddingTop: 100 }}>
       <Shot
         src="shots/inspector.png"
-        label="elvarq · request inspector"
+        label="Elvarq · request inspector"
         keys={[
           { at: 0, cx: 960, cy: 470, z: 1.05 },
           { at: 60, cx: 960, cy: 470, z: 1.3 },

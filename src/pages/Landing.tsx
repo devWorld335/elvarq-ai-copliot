@@ -202,7 +202,7 @@ function Header() {
       <div className="mx-auto flex h-16 max-w-[1200px] items-center gap-6 px-5">
         <Link to="/" className="flex items-center gap-2.5" aria-label={`${BRAND.name} home`}>
           <LogoMark className="size-8 text-[#f1fffb] drop-shadow-[0_0_10px_rgba(125,251,216,0.6)]" />
-          <span className="text-[20px] font-bold tracking-[-0.04em] lowercase">{BRAND.name}</span>
+          <span className="text-[20px] font-bold tracking-[-0.04em]">{BRAND.name}</span>
           <span className="hidden font-mono text-[10px] tracking-[0.2em] text-[var(--ink-3)] uppercase xl:inline">Private AI layer</span>
         </Link>
         <nav className="mx-auto hidden items-center gap-1 lg:flex" aria-label="Sections">
@@ -1372,7 +1372,7 @@ function Footer() {
         <div>
           <div className="flex items-center gap-2.5">
             <LogoMark className="size-8 text-[#f1fffb] drop-shadow-[0_0_10px_rgba(125,251,216,0.6)]" />
-            <span className="text-[20px] font-bold tracking-[-0.04em] lowercase">{BRAND.name}</span>
+            <span className="text-[20px] font-bold tracking-[-0.04em]">{BRAND.name}</span>
           </div>
           <p className="mt-4 max-w-xs text-[14px] leading-relaxed text-[var(--ink-2)]">Private AI for Hyperliquid and {BRAND.chain} traders. Live data in, identity out, a receipt on every answer.</p>
           <SocialLinks className="mt-5" />
@@ -1404,8 +1404,8 @@ function Footer() {
         ))}
       </div>
       <div className="mx-auto max-w-[1200px] overflow-hidden px-5">
-        <div aria-hidden="true" className="mega -mb-[0.18em] text-[23vw] text-[rgba(200,255,240,0.06)] select-none xl:text-[270px]">
-          {BRAND.name.toLowerCase()}
+        <div aria-hidden="true" className="mega -mb-[0.18em] text-[23vw] text-[rgba(200,255,240,0.06)] normal-case select-none xl:text-[270px]">
+          {BRAND.name}
           <span className="dot" />
         </div>
       </div>

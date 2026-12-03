@@ -244,7 +244,7 @@ function TokenPage() {
     <AbsoluteFill style={{ alignItems: "center", paddingTop: 100 }}>
       <Shot
         src="shots/token.png"
-        label="elvarq · /token"
+        label="Elvarq · /token"
         keys={[
           { at: 0, cx: 960, cy: 430, z: 1 },
           { at: 40, cx: 960, cy: 430, z: 1 },
@@ -266,7 +266,7 @@ function InChat() {
     <AbsoluteFill style={{ alignItems: "center", paddingTop: 100 }}>
       <Shot
         src="shots/app-token.png"
-        label="elvarq · /app"
+        label="Elvarq · /app"
         keys={[
           { at: 0, cx: 930, cy: 420, z: 1.3 },
           { at: 80, cx: 930, cy: 640, z: 1.8 },

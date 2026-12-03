@@ -145,7 +145,7 @@ function InApp() {
     <AbsoluteFill style={{ alignItems: "center", paddingTop: 100 }}>
       <Shot
         src="shots/app-answer.png"
-        label="elvarq · /app"
+        label="Elvarq · /app"
         keys={[
           { at: 0, cx: 960, cy: 540, z: 1 },
           { at: 50, cx: 960, cy: 540, z: 1 },

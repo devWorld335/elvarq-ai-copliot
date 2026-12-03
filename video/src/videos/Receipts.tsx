@@ -112,7 +112,7 @@ function OnSite() {
     <AbsoluteFill style={{ alignItems: "center", paddingTop: 100 }}>
       <Shot
         src="shots/receipts.png"
-        label="elvarq · receipts"
+        label="Elvarq · receipts"
         keys={[
           { at: 0, cx: 960, cy: 540, z: 1 },
           { at: 40, cx: 960, cy: 540, z: 1 },
@@ -135,7 +135,7 @@ function InChat() {
     <AbsoluteFill style={{ alignItems: "center", paddingTop: 100 }}>
       <Shot
         src="shots/app-answer.png"
-        label="elvarq · /app"
+        label="Elvarq · /app"
         keys={[
           { at: 0, cx: 930, cy: 700, z: 1.4 },
           { at: 70, cx: 930, cy: 815, z: 2.3 },

@@ -88,7 +88,7 @@ function Hero() {
     <AbsoluteFill style={{ alignItems: "center", paddingTop: 100 }}>
       <Shot
         src="shots/hero.png"
-        label="elvarq"
+        label="Elvarq"
         keys={[
           { at: 0, cx: 960, cy: 470, z: 1.5 },
           { at: 130, cx: 960, cy: 520, z: 1.05 },

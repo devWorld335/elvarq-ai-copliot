@@ -29,7 +29,7 @@ const wordmark = (size: number) => (
       paddingBottom: size * 0.08,
     }}
   >
-    elvarq
+    Elvarq
   </span>
 );
 
