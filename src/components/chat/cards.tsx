@@ -68,6 +68,7 @@ export function MarketCard({ coin, data }: { coin: Coin; data?: { market: Market
   useLive();
   const m = data?.market ?? getMarket(coin);
   const series = data?.closes && data.closes.length > 1 ? data.closes : getPrices(coin);
+  if (!m) return <CardShell icon={<Activity />} title={`${coin}-PERP`} meta="hl_market · 24h" footer="Source: Hyperliquid public info API"><p className="py-4 text-[13px] text-muted">No live market data right now.</p></CardShell>;
   return (
     <CardShell icon={<Activity />} title={`${coin}-PERP`} meta="hl_market · 24h" footer="Source: Hyperliquid public info API">
       <div className="flex items-end justify-between gap-4">
@@ -99,6 +100,13 @@ export function MarketCard({ coin, data }: { coin: Coin; data?: { market: Market
 export function FundingCard({ coin, data }: { coin: Coin; data?: number[] }) {
   useLive();
   const history = data && data.length ? data : getFunding(coin);
+  if (!history.length) {
+    return (
+      <CardShell icon={<ChartColumn />} title={`${coin} funding`} meta="hl_funding_history" footer="Positive: longs pay shorts. Negative: shorts pay longs.">
+        <p className="py-4 text-[13px] text-muted">No live funding data right now.</p>
+      </CardShell>
+    );
+  }
   const now = history[history.length - 1];
   let streak = 0;
   for (let i = history.length - 1; i >= 0 && Math.sign(history[i]) === Math.sign(now); i--) streak++;

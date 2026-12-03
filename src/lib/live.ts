@@ -1,12 +1,12 @@
 import { useSyncExternalStore } from "react";
-import { COINS, MARKETS, fundingHistory, priceSeries, type Coin, type Market } from "./mock";
+import { COINS, type Coin, type Market } from "./mock";
 
 export type LiveStatus = "connecting" | "live" | "offline";
 
 type Snapshot = {
   status: LiveStatus;
   updatedAt: number | null;
-  markets: Record<Coin, Market>;
+  markets: Partial<Record<Coin, Market>>;
   funding: Partial<Record<Coin, number[]>>;
   prices: Partial<Record<Coin, number[]>>;
   /** Token contract address from the backend. null until the backend publishes one. */
@@ -18,7 +18,7 @@ const PRICES_EVERY = 30_000;
 const FUNDING_EVERY = 60_000;
 const CA_EVERY = 5_000;
 
-let snapshot: Snapshot = { status: "connecting", updatedAt: null, markets: MARKETS, funding: {}, prices: {}, ca: null };
+let snapshot: Snapshot = { status: "connecting", updatedAt: null, markets: {}, funding: {}, prices: {}, ca: null };
 const listeners = new Set<() => void>();
 
 function update(patch: Partial<Snapshot>) {
@@ -43,18 +43,18 @@ export function useCa(): string | null {
 
 export const isLive = () => snapshot.status === "live";
 
-export const getMarket = (coin: Coin): Market => snapshot.markets[coin];
+export const getMarket = (coin: Coin): Market | undefined => snapshot.markets[coin];
 
-/** Hourly funding in percent, oldest first. Falls back to demo data until the API answers. */
+/** Hourly funding in percent, oldest first. Empty until the API answers. */
 export function getFunding(coin: Coin, hours = 48): number[] {
   const live = snapshot.funding[coin];
-  return live && live.length > 0 ? live.slice(-hours) : fundingHistory(coin, hours);
+  return live && live.length > 0 ? live.slice(-hours) : [];
 }
 
-/** 15-minute closes over 24 hours, oldest first. */
+/** 15-minute closes over 24 hours, oldest first. Empty until the API answers. */
 export function getPrices(coin: Coin): number[] {
   const live = snapshot.prices[coin];
-  return live && live.length > 1 ? live : priceSeries(coin);
+  return live && live.length > 1 ? live : [];
 }
 
 async function getJson<T>(path: string): Promise<T> {

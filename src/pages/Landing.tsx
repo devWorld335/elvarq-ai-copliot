@@ -372,12 +372,15 @@ function Hero() {
 function LiveStrip() {
   const { markets, status } = useLive();
   const cells: { value: ReactNode; label: string; meta: string; tone?: "good" | "bad" }[] = [
-    ...COINS.map((c) => ({
-      value: usd(markets[c].price),
-      label: `${c} · ${pct(markets[c].change24h)}`,
-      meta: `funding ${pct(markets[c].fundingHourly, 4)}/h`,
-      tone: (markets[c].change24h >= 0 ? "good" : "bad") as "good" | "bad",
-    })),
+    ...COINS.map((c) => {
+      const m = markets[c];
+      return {
+        value: m ? usd(m.price) : "—",
+        label: m ? `${c} · ${pct(m.change24h)}` : c,
+        meta: m ? `funding ${pct(m.fundingHourly, 4)}/h` : "waiting for data",
+        tone: (m && m.change24h >= 0 ? "good" : m ? "bad" : undefined) as "good" | "bad" | undefined,
+      };
+    }),
   ];
   return (
     <div className="relative mx-auto max-w-[1200px] px-5">
@@ -398,7 +401,7 @@ function LiveStrip() {
           </span>
           <b>Markets right now</b>
           <span className="text-[var(--ink-2)]">
-            {status === "live" ? "Read live from Hyperliquid. Nothing on this strip is estimated." : "Showing placeholder prices until the market API answers."}
+            {status === "live" ? "Read live from Hyperliquid. Nothing on this strip is estimated." : status === "offline" ? "The market API isn't answering, so nothing is shown." : "Waiting for the market API."}
           </span>
           <span className="ml-auto font-mono text-[11px] text-[var(--ink-3)]">
             Hyperliquid · {BRAND.chain} {BRAND.chainId}

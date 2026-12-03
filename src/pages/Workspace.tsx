@@ -287,7 +287,7 @@ export default function Workspace() {
             <Kbd>K</Kbd>
           </button>
           <Badge dot tone="neutral" className="hidden h-7 2xl:inline-flex" title={`${BRAND.chain}, chain ID ${BRAND.chainId}`}>
-            {BRAND.chain} · {BRAND.chainId}
+            {BRAND.chain} Â· {BRAND.chainId}
           </Badge>
           <DataBadge />
           <div className="hidden h-7 items-center gap-2 rounded-md border border-line-2 pr-0.5 pl-1 sm:flex">
@@ -307,7 +307,7 @@ export default function Workspace() {
               {allowance?.billing === "paid" ? "Balance" : "Free today"}
             </span>
             <span key={`${balance}-${allowance?.used}`} className={`num -mx-1 rounded px-1 font-mono text-sm ${allowance && allowance.used > 0 ? "flash-down" : ""}`}>
-              {allowance?.billing === "paid" && balance !== null ? usd(balance) : allowance ? `${allowance.used}/${allowance.limit}` : "—"}
+              {allowance?.billing === "paid" && balance !== null ? usd(balance) : allowance ? `${allowance.used}/${allowance.limit}` : "â"}
             </span>
             <Button size="sm" variant={outOfFree ? "light" : "ghost"} className={outOfFree ? "h-6" : "h-6 text-accent-2"} onClick={() => setTopUpOpen(true)}>
               Top up
@@ -325,7 +325,7 @@ export default function Workspace() {
               title={acct.status === "unavailable" ? "Account server unreachable" : undefined}
             >
               <Wallet className="size-3.5" />
-              {acct.status === "signing_in" ? "Check wallet…" : "Connect"}
+              {acct.status === "signing_in" ? "Check walletâ¦" : "Connect"}
             </Button>
           )}
           <IconButton label="Market context" className="xl:hidden" onClick={() => setRightOpen(true)}>
@@ -576,7 +576,7 @@ function EmptyState({ onPick }: { onPick: (prompt: string) => void }) {
         ))}
       </div>
       <p className="rise mt-5 flex items-center gap-1.5 text-xs text-faint [--delay:560ms]">
-        <Kbd>/</Kbd> to type · <Kbd>Ctrl</Kbd>
+        <Kbd>/</Kbd> to type Â· <Kbd>Ctrl</Kbd>
         <Kbd>K</Kbd> for commands
       </p>
     </div>
@@ -596,8 +596,8 @@ function Ticker({ watch, onPick }: { watch: Coin; onPick: (coin: Coin) => void }
           className={`flex shrink-0 items-baseline gap-1.5 rounded-md px-2 py-1 font-mono text-xs transition-colors hover:bg-panel-2 ${c === watch ? "bg-panel-2" : ""}`}
         >
           <span className="text-muted">{c}</span>
-          <span className="num text-fg">{price(markets[c].price)}</span>
-          <Delta value={markets[c].change24h} className="text-[11px]" />
+          <span className="num text-fg">{markets[c] ? price(markets[c].price) : "—"}</span>
+          {markets[c] && <Delta value={markets[c].change24h} className="text-[11px]" />}
         </button>
       ))}
     </div>
@@ -624,14 +624,10 @@ function MarketPulse({ onPick }: { onPick: (prompt: string) => void }) {
             return (
               <tr key={c} onClick={() => onPick(`/market ${c}`)} className="cursor-pointer border-t border-line transition-colors first:border-0 hover:bg-panel-2">
                 <td className="px-3.5 py-2 font-sans text-[13px] font-medium">{c}-PERP</td>
-                <td className="py-2 text-right">${price(m.price)}</td>
-                <td className="py-2 text-right">
-                  <Delta value={m.change24h} />
-                </td>
-                <td className="hidden py-2 text-right sm:table-cell">
-                  <Delta value={m.fundingHourly} digits={4} />
-                </td>
-                <td className="px-3.5 py-2 text-right text-muted">{usd(m.openInterest)}</td>
+                <td className="py-2 text-right">{m ? `$${price(m.price)}` : "—"}</td>
+                <td className="py-2 text-right">{m ? <Delta value={m.change24h} /> : "—"}</td>
+                <td className="hidden py-2 text-right sm:table-cell">{m ? <Delta value={m.fundingHourly} digits={4} /> : "—"}</td>
+                <td className="px-3.5 py-2 text-right text-muted">{m ? usd(m.openInterest) : "—"}</td>
               </tr>
             );
           })}
@@ -650,36 +646,27 @@ function DataBadge() {
       </Badge>
     );
   return (
-    <Badge tone="warn" className="hidden md:inline-flex" title={status === "offline" ? "The data server can't be reached; showing sample data" : undefined}>
-      {status === "offline" ? "Offline · demo data" : "Connecting…"}
+    <Badge tone="warn" className="hidden md:inline-flex" title={status === "offline" ? "The data server can't be reached" : undefined}>
+      {status === "offline" ? "Offline" : "Connecting"}
     </Badge>
   );
 }
 
 function LivePrice({ coin }: { coin: Coin }) {
-  const { status, markets } = useLive();
-  const live = status === "live";
-  const target = markets[coin].price;
-  const [state, setState] = useState({ value: target, dir: 0, tick: 0 });
+  const { markets } = useLive();
+  const target = markets[coin]?.price;
+  const [state, setState] = useState<{ value: number; dir: number; tick: number } | null>(null);
 
   useEffect(() => {
-    if (!live) return;
-    setState((s) => (s.value === target ? s : { value: target, dir: Math.sign(target - s.value), tick: s.tick + 1 }));
-  }, [live, target]);
+    if (target === undefined) return;
+    setState((s) => (!s || s.value === target ? { value: target, dir: 0, tick: s?.tick ?? 0 } : { value: target, dir: Math.sign(target - s.value), tick: s.tick + 1 }));
+  }, [target]);
 
-  useEffect(() => {
-    if (live) return;
-    const t = window.setInterval(() => {
-      setState((s) => {
-        const value = s.value * (1 + (Math.random() - 0.5) * 0.0009);
-        return { value, dir: value > s.value ? 1 : -1, tick: s.tick + 1 };
-      });
-    }, 1600);
-    return () => window.clearInterval(t);
-  }, [live]);
+  if (target === undefined) return <span className="font-mono text-[26px] tracking-tight text-faint">—</span>;
+  const shown = state?.value ?? target;
   return (
-    <span key={state.tick} className={`num -mx-1 rounded px-1 font-mono text-[26px] tracking-tight ${state.dir > 0 ? "flash-up" : state.dir < 0 ? "flash-down" : ""}`}>
-      ${price(state.value)}
+    <span key={state?.tick ?? 0} className={`num -mx-1 rounded px-1 font-mono text-[26px] tracking-tight ${state && state.dir > 0 ? "flash-up" : state && state.dir < 0 ? "flash-down" : ""}`}>
+      ${price(shown)}
     </span>
   );
 }
@@ -709,6 +696,7 @@ function ContextPanel({
   const m = getMarket(watch);
   const series = getPrices(watch);
   const funding = getFunding(watch, 24);
+  const lastFunding = funding.length ? funding[funding.length - 1] : null;
   return (
     <div className="flex h-full min-h-0 flex-col overflow-y-auto">
       <div className="flex items-center justify-between border-b border-line py-1.5 pr-2 pl-4 xl:hidden">
@@ -736,30 +724,31 @@ function ContextPanel({
       <section className="border-b border-line p-4">
         <div className="flex items-baseline justify-between">
           <span className="label">{watch}-PERP</span>
-          <Delta value={m.change24h} className="text-xs" />
+          {m && <Delta value={m.change24h} className="text-xs" />}
         </div>
         <LivePrice key={watch} coin={watch} />
+        {!m && <p className="mt-2 text-[12px] text-faint">No live data for this market.</p>}
         <LineChart
           key={`price-${watch}`}
           className="mt-2"
           height={84}
           data={series}
-          tone={m.change24h >= 0 ? "up" : "down"}
+          tone={m && m.change24h >= 0 ? "up" : "down"}
           interactive
           format={(v) => `$${price(v)}`}
           label={(i) => `${Math.round(((series.length - 1 - i) * 15) / 60)}h ago`}
           ariaLabel={`${watch} price, last 24 hours`}
         />
         <div key={`stats-${watch}`} className="fade-in mt-4 grid grid-cols-2 gap-x-4 gap-y-3">
-          <Stat label="Funding / h" value={<Delta value={m.fundingHourly} digits={4} />} />
-          <Stat label="Annualized" value={<Delta value={m.fundingHourly * 24 * 365} digits={1} />} />
-          <Stat label="Open interest" value={usd(m.openInterest)} />
-          <Stat label="24h volume" value={usd(m.volume24h)} />
+          <Stat label="Funding / h" value={m ? <Delta value={m.fundingHourly} digits={4} /> : "—"} />
+          <Stat label="Annualized" value={m ? <Delta value={m.fundingHourly * 24 * 365} digits={1} /> : "—"} />
+          <Stat label="Open interest" value={m ? usd(m.openInterest) : "—"} />
+          <Stat label="24h volume" value={m ? usd(m.volume24h) : "—"} />
         </div>
         <div className="mt-4">
           <div className="mb-1 flex justify-between text-[11px] text-faint">
             <span>Funding, 24h</span>
-            <span className="num font-mono">{pct(funding[funding.length - 1], 4)}</span>
+            <span className="num font-mono">{lastFunding === null ? "—" : pct(lastFunding, 4)}</span>
           </div>
           <FundingBars key={`funding-${watch}`} data={funding} height={44} />
         </div>
@@ -772,7 +761,7 @@ function ContextPanel({
         </div>
         <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-3">
           <Stat label="Balance" value={balance === null ? "Not signed in" : usd(balance)} />
-          <Stat label="Free answers left" value={freeLeft === null ? "—" : `${freeLeft} today`} />
+          <Stat label="Free answers left" value={freeLeft === null ? "â" : `${freeLeft} today`} />
           {allowance && allowance.billing !== "free" && (
             <Stat label="Paid answers" value={`${allowance.markupPct}% markup`} sub={allowance.discountPct > 0 ? `${allowance.discountPct}% tier discount` : "No tier discount"} />
           )}
@@ -781,7 +770,7 @@ function ContextPanel({
           <div className="mt-4 rounded-lg border border-line bg-panel p-3">
             <TierProgress allowance={allowance} signedIn={signedIn} />
             <button type="button" onClick={onTiers} className="mt-3 text-xs text-accent-2 transition-colors hover:text-fg">
-              See all tiers →
+              See all tiers â
             </button>
           </div>
         )}

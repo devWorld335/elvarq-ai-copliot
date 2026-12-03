@@ -56,6 +56,7 @@ export function LineChart({
 }) {
   const gradientId = `g${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const { hover, onMouseMove, onMouseLeave } = useHover(data.length);
+  if (data.length < 2) return <div role="img" aria-label={ariaLabel} className={className} style={{ height }} />;
   const min = Math.min(...data);
   const max = Math.max(...data);
   const span = max - min || 1;
@@ -110,6 +111,7 @@ export function FundingBars({
   className?: string;
 }) {
   const { hover, onMouseMove, onMouseLeave } = useHover(data.length);
+  if (!data.length) return <div role="img" aria-label="Hourly funding" className={className} style={{ height }} />;
   const maxAbs = Math.max(...data.map(Math.abs)) || 1;
   const w = 100 / data.length;
   const hoursAgo = (i: number) => data.length - 1 - i;
