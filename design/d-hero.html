@@ -1,0 +1,100 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+:root{--bg:#090a0c;--fg:#f2f3f5;--mut:#8c9299;--faint:#5b6168;--line:rgba(255,255,255,.08);--acc:#a5b0ff;--up:#4ade9b}
+body{background:var(--bg);color:var(--fg);position:relative}
+/* atmosphere */
+.beam{position:absolute;top:-260px;right:-120px;width:760px;height:1500px;transform:rotate(28deg);background:linear-gradient(90deg,transparent,rgba(190,200,255,.075) 45%,rgba(190,200,255,.03) 70%,transparent);filter:blur(34px);animation:sway 14s ease-in-out infinite alternate}
+.beam.b2{right:240px;width:340px;opacity:.55;animation-duration:19s}
+.warm{position:absolute;left:-260px;bottom:-320px;width:760px;height:760px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,176,110,.12),transparent);animation:breathe 9s ease-in-out infinite alternate}
+.vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(0,0,0,.55))}
+@keyframes sway{to{transform:rotate(25deg) translateX(-50px)}}
+@keyframes breathe{to{opacity:.55;transform:scale(1.12)}}
+nav{position:relative;height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 64px;border-bottom:1px solid var(--line);background:rgba(9,10,12,.6)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.01em}
+.lm{width:22px;height:22px}
+.links{display:flex;gap:26px;color:var(--mut);font-size:13px}
+.right{display:flex;gap:10px;align-items:center}
+.ca{height:30px;padding:0 12px;border:1px solid var(--line);border-radius:99px;display:flex;align-items:center;gap:8px;color:var(--mut);font-size:12px}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--up);box-shadow:0 0 8px var(--up)}
+.ghostbtn{height:30px;padding:0 14px;border:1px solid rgba(255,255,255,.22);border-radius:8px;font-weight:500;font-size:12.5px;display:flex;align-items:center}
+.hero{position:relative;height:844px;padding:64px 64px 0;display:grid;grid-template-columns:1fr 480px;align-items:start}
+.eye{display:flex;align-items:center;gap:10px;font-family:"GeistMono";font-size:10.5px;letter-spacing:.16em;color:var(--mut);text-transform:uppercase}
+.eye i{width:5px;height:5px;background:var(--up);display:block}
+.tag{border:1px solid var(--line);padding:3px 8px;color:var(--mut)} .tag b{color:var(--up);font-weight:500}
+h1{margin-top:22px;font-size:92px;line-height:.98;letter-spacing:-.045em;font-weight:300}
+h1 span{display:block;color:#6f767e}
+.sub{margin-top:26px;max-width:470px;color:var(--mut);font-size:16.5px;line-height:1.65}
+.cta{margin-top:34px;display:flex;gap:10px}
+.btn{height:42px;padding:0 20px;border-radius:9px;display:flex;align-items:center;font-weight:500;font-size:14px}
+.btn.w{background:#f2f3f5;color:#0a0a0a} .btn.o{border:1px solid rgba(255,255,255,.2)}
+.chip{margin-top:30px;display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:99px;padding:5px 14px 5px 6px;color:var(--mut);font-size:12.5px;background:rgba(255,255,255,.02)}
+.chip b{background:rgba(74,222,155,.14);color:var(--up);font-family:"GeistMono";font-size:9.5px;padding:2px 7px;border-radius:99px;letter-spacing:.08em}
+/* signature object */
+.stage{position:relative;height:500px;margin-top:-10px}
+.pad{position:absolute;left:50%;bottom:138px;width:230px;height:46px;margin-left:-115px;border-radius:50%;background:radial-gradient(closest-side,rgba(165,176,255,.55),rgba(165,176,255,.12) 60%,transparent);filter:blur(3px);animation:pulse 4s ease-in-out infinite}
+.pad2{position:absolute;left:50%;bottom:150px;width:150px;height:22px;margin-left:-75px;border-radius:50%;border:1px solid rgba(165,176,255,.5);opacity:.6;animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55;transform:scaleX(.92)}}
+.float{position:absolute;left:50%;top:40px;width:300px;height:300px;margin-left:-150px;animation:bob 5.5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-16px)}}
+.orb{position:absolute;inset:34px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#ffffff 0,#e9ecff 9%,#9aa5f5 26%,#2b3170 58%,#0c0e22 84%);box-shadow:0 0 90px rgba(130,145,255,.28),inset -14px -20px 40px rgba(0,0,0,.55)}
+.orb:after{content:"";position:absolute;left:18%;top:12%;width:34%;height:20%;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(10px);transform:rotate(-24deg)}
+.ring{position:absolute;left:-6px;right:-6px;top:50%;height:74px;margin-top:-37px;border-radius:50%;border:1.5px solid rgba(215,222,255,.75);transform:rotate(-16deg);box-shadow:0 0 26px rgba(150,165,255,.45)}
+.ring.back{border-color:rgba(215,222,255,.22);box-shadow:none;clip-path:inset(0 0 50% 0)}
+.ring.front{clip-path:inset(50% 0 0 0)}
+.cap{position:absolute;display:flex;align-items:center;gap:8px;height:28px;padding:0 11px;border-radius:7px;border:1px solid var(--line);background:rgba(16,18,24,.85);font-family:"GeistMono";font-size:11px;color:var(--mut);backdrop-filter:blur(6px);white-space:nowrap}
+.cap s{text-decoration-color:var(--faint)} .cap em{font-style:normal;color:var(--up);font-size:10px}
+.cap.q{color:var(--fg);border-color:rgba(165,176,255,.4)}
+.c1{left:-14px;top:104px;animation:drift 6s ease-in-out infinite}
+.c2{left:-52px;top:176px;animation:drift 7s ease-in-out -2s infinite}
+.c3{left:-2px;top:248px;animation:drift 6.5s ease-in-out -4s infinite}
+.c4{right:-34px;top:176px;animation:drift 7.5s ease-in-out -1s infinite}
+@keyframes drift{50%{transform:translateY(-7px)}}
+.card{position:absolute;right:0;bottom:0;width:400px;border:1px solid var(--line);border-radius:12px;background:rgba(14,16,20,.82);backdrop-filter:blur(12px);padding:14px}
+.card .t{display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:500}
+.card .t small{font-family:"GeistMono";font-size:10.5px;color:var(--up);display:flex;align-items:center;gap:6px;font-weight:400}
+.card .v{margin-top:12px;display:flex;gap:22px}
+.card .v div small{display:block;font-family:"GeistMono";font-size:9.5px;letter-spacing:.1em;color:var(--faint);text-transform:uppercase}
+.card .v div b{font-family:"GeistMono";font-weight:500;font-size:16px}
+.dn{color:#ff6b7f}
+.try{position:absolute;left:64px;right:64px;bottom:0;height:140px;border:1px solid var(--line);border-radius:16px 16px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));padding:18px 22px}
+.try .h{display:flex;justify-content:space-between;font-size:13px;font-weight:500}
+.try .h span:last-child{color:var(--mut);font-weight:400;font-size:12px}
+.try .h b{color:var(--up);font-weight:500}
+.try .p{margin-top:12px;display:flex;gap:8px}
+.try .p i{font-style:normal;border:1px solid var(--line);border-radius:99px;padding:5px 13px;color:var(--mut);font-size:12.5px}
+</style></head>
+<body>
+<div class="beam"></div><div class="beam b2"></div><div class="warm"></div><div class="vig"></div>
+<nav>
+  <div class="brand"><svg class="lm" viewBox="0 0 24 24" fill="none"><rect x="1.25" y="1.25" width="21.5" height="21.5" rx="6" stroke="#3a3f47" stroke-width="1.5"/><path d="M6.5 14.75 10 11.25l2.75 2.75L17.5 8.5" stroke="#a5b0ff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>COPILOT</div>
+  <div class="links"><span>Product</span><span>Tools</span><span>Privacy</span><span>Receipts</span><span>Pricing</span><span>Token check</span></div>
+  <div class="right"><div class="ca mono"><span class="dot"></span>Elysium · 99901</div><div class="ghostbtn">Open app</div></div>
+</nav>
+<section class="hero">
+  <div>
+    <div class="eye"><i></i>Private market copilot<span class="tag"><b>LIVE</b> · Hyperliquid + Elysium</span></div>
+    <h1>Ask the market.<span>Stay unknown.</span></h1>
+    <p class="sub">Funding, positions and token risk in every answer. Your wallet, IP and device are stripped before anything reaches the model.</p>
+    <div class="cta"><div class="btn w">Open the app &nbsp;→</div><div class="btn o">See what we send</div></div>
+    <div class="chip"><b>NEW</b>Every answer ships with a verifiable receipt &nbsp;→</div>
+  </div>
+  <div class="stage">
+    <div class="pad"></div><div class="pad2"></div>
+    <div class="float">
+      <div class="ring back"></div>
+      <div class="orb"></div>
+      <div class="ring front"></div>
+    </div>
+    <div class="cap c1"><s>wallet 0x7a3f…8d05</s><em>removed</em></div>
+    <div class="cap c2"><s>IP 82.14.•••.•••</s><em>removed</em></div>
+    <div class="cap c3"><s>device · Chrome / Win</s><em>removed</em></div>
+    <div class="cap c4 q">your question<em>sent</em></div>
+    <div class="card">
+      <div class="t">ETH-PERP<small><span class="dot"></span>LIVE</small></div>
+      <div class="v"><div><small>Funding / h</small><b class="dn">−0.0021%</b></div><div><small>Open interest</small><b>$1.82B</b></div><div><small>Longs / shorts</small><b>38 / 62</b></div></div>
+    </div>
+  </div>
+  <div class="try"><div class="h"><span>● &nbsp;Try it here</span><span><b>10</b> free questions · no wallet needed</span></div><div class="p"><i>Where is ETH funding negative?</i><i>Who is big on BTC?</i><i>Is this token safe?</i></div></div>
+</section>
+</body></html>

@@ -1,0 +1,32 @@
+# dependencies
+node_modules
+
+# build
+dist
+dist-ssr
+*.tsbuildinfo
+
+# local env and secrets
+.env
+.env.*
+!.env.example
+*.local
+
+# logs
+logs
+*.log
+npm-debug.log*
+
+# caches
+.vite
+.cache
+coverage
+
+# editor and OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea
+
+# screenshots taken while designing the UI
+shot-*.png

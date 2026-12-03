@@ -1,0 +1,127 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+:root{--bg:#0b0c0e;--p1:#111316;--p2:#16191d;--line:#1e2227;--line2:#2a2f36;--fg:#e8eaed;--mut:#8a919b;--faint:#586069;--acc:#6e7bff;--up:#34c38f;--dn:#f0586b;--warn:#e5b34a}
+body{background:var(--bg);color:var(--fg)}
+.app{display:grid;grid-template-columns:232px 1fr 360px;grid-template-rows:40px 1fr;height:900px}
+.top{grid-column:1/-1;display:flex;align-items:center;border-bottom:1px solid var(--line);background:var(--p1);padding:0 14px;gap:22px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;width:204px}
+.logo{width:18px;height:18px;border-radius:5px;background:var(--acc);display:grid;place-items:center}
+.tick{display:flex;gap:22px;font-size:12px;overflow:hidden}
+.tick span{color:var(--mut)} .tick b{font-weight:500;color:var(--fg);margin:0 6px 0 7px}
+.up{color:var(--up)} .dn{color:var(--dn)}
+.sp{flex:1}
+.pill{display:flex;align-items:center;gap:6px;height:24px;padding:0 9px;border:1px solid var(--line2);border-radius:6px;font-size:11.5px;color:var(--mut)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--up)}
+.btn{height:26px;padding:0 11px;border-radius:6px;background:var(--fg);color:#0b0c0e;font-weight:600;font-size:12px}
+.side{border-right:1px solid var(--line);background:var(--p1);padding:12px 10px;display:flex;flex-direction:column;gap:2px}
+.new{display:flex;justify-content:space-between;align-items:center;height:32px;padding:0 10px;border:1px solid var(--line2);border-radius:7px;color:var(--fg);margin-bottom:12px}
+.kbd{font-size:10.5px;color:var(--faint);border:1px solid var(--line2);padding:0 5px;border-radius:4px}
+.lbl{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);padding:8px 10px 4px}
+.item{padding:6px 10px;border-radius:6px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item.on{background:var(--p2);color:var(--fg)}
+.priv{margin-top:auto;border:1px solid var(--line);border-radius:8px;padding:10px;color:var(--mut);font-size:11.5px;display:flex;gap:8px}
+.main{display:flex;flex-direction:column;min-width:0}
+.thread{flex:1;overflow:hidden;padding:28px 0}
+.col{width:680px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.q{align-self:flex-end;background:var(--p2);border:1px solid var(--line);padding:9px 14px;border-radius:10px 10px 2px 10px;max-width:420px}
+.ans{display:flex;gap:12px}
+.av{flex:none;width:24px;height:24px;border-radius:6px;background:var(--p2);border:1px solid var(--line2);display:grid;place-items:center;margin-top:2px}
+.body{flex:1;min-width:0}
+.tools{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tool{display:flex;gap:6px;align-items:center;font-size:11.5px;color:var(--mut);border:1px solid var(--line);border-radius:5px;padding:2px 8px;background:var(--p1)}
+.h{font-size:15px;font-weight:600;margin-bottom:6px;letter-spacing:-.01em}
+.p{color:#c5c9cf;line-height:1.65}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:9px;margin:14px 0;background:var(--p1)}
+.stat{padding:11px 14px;border-right:1px solid var(--line)} .stat:last-child{border:0}
+.stat small{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+.stat div{font-size:17px;margin-top:3px;font-weight:500}
+table{width:100%;border-collapse:collapse;font-size:12px}
+.tbl{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:var(--p1)}
+th{text-align:left;font-weight:500;color:var(--faint);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;padding:8px 14px;border-bottom:1px solid var(--line)}
+td{padding:8px 14px;border-bottom:1px solid var(--line)} tr:last-child td{border:0}
+td.r,th.r{text-align:right}
+.tag{font-size:10.5px;padding:1px 6px;border-radius:4px}
+.long{background:rgba(52,195,143,.12);color:var(--up)} .short{background:rgba(240,88,107,.12);color:var(--dn)}
+.take{margin-top:14px;border-left:2px solid var(--acc);padding:2px 0 2px 12px;color:#c5c9cf}
+.rcpt{margin-top:12px;display:flex;gap:14px;font-size:11.5px;color:var(--faint)}
+.rcpt b{color:var(--mut);font-weight:500}
+.comp{width:680px;margin:0 auto 22px;border:1px solid var(--line2);background:var(--p1);border-radius:11px;padding:12px 14px}
+.comp .in{color:var(--faint);height:26px}
+.comp .row{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:11.5px}
+.send{margin-left:auto;width:28px;height:28px;border-radius:7px;background:var(--acc);display:grid;place-items:center}
+.right{border-left:1px solid var(--line);background:var(--p1);display:flex;flex-direction:column;overflow:hidden}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tab{padding:11px 16px;color:var(--mut);font-size:12px;border-bottom:2px solid transparent}
+.tab.on{color:var(--fg);border-color:var(--acc)}
+.px{padding:16px 16px 6px}
+.px .big{font-size:30px;font-weight:500;letter-spacing:-.02em}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);margin:12px 16px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.mini div{background:var(--p1);padding:9px 12px}
+.mini small{display:block;font-size:10.5px;color:var(--faint);text-transform:uppercase;letter-spacing:.06em}
+.sec{padding:10px 16px;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);border-top:1px solid var(--line);display:flex;justify-content:space-between}
+.bal{display:flex;justify-content:space-between;padding:4px 16px;color:var(--mut)}
+</style></head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="brand"><div class="logo"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M3 17l6-6 4 4 8-9"/></svg></div>Copilot</div>
+    <div class="tick mono"><span>BTC<b>97,412.5</b><i class="up" style="font-style:normal">+1.24%</i></span><span>ETH<b>3,418.2</b><i class="dn" style="font-style:normal">−0.38%</i></span><span>HYPE<b>31.84</b><i class="up" style="font-style:normal">+4.02%</i></span><span>SOL<b>218.6</b><i class="up" style="font-style:normal">+0.71%</i></span></div>
+    <div class="sp"></div>
+    <div class="pill"><span class="dot"></span>Elysium · 99901</div>
+    <div class="pill mono">0x7a3f…8d05 · $24.18</div>
+    <button class="btn">Top up</button>
+  </div>
+  <aside class="side">
+    <div class="new"><span>New chat</span><span class="kbd mono">⌘N</span></div>
+    <div class="lbl">Today</div>
+    <div class="item on">ETH funding and positioning</div>
+    <div class="item">/check 0x7a3f9c2e41b8d05…</div>
+    <div class="item">HYPE snapshot</div>
+    <div class="lbl">Yesterday</div>
+    <div class="item">Who's big on BTC</div>
+    <div class="item">SOL perp basis</div>
+    <div class="priv"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#34c38f" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><span>Chats live in this browser only. Servers keep the bill, never the conversation.</span></div>
+  </aside>
+  <main class="main">
+    <div class="thread"><div class="col">
+      <div class="q">ETH funding and positioning — what's the setup?</div>
+      <div class="ans"><div class="av"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#6e7bff" stroke-width="3"><path d="M3 17l6-6 4 4 8-9"/></svg></div>
+        <div class="body">
+          <div class="tools"><span class="tool"><span class="dot"></span>hl.funding</span><span class="tool"><span class="dot"></span>hl.positions</span><span class="tool"><span class="dot"></span>hl.openInterest</span></div>
+          <div class="h">Shorts are paying, but the crowd is leaning long.</div>
+          <div class="p">Funding is slightly negative while open interest keeps climbing — a classic squeeze setup. The three largest wallets are all net long.</div>
+          <div class="stats">
+            <div class="stat"><small>Funding / h</small><div class="num dn">−0.0006%</div></div>
+            <div class="stat"><small>Annualized</small><div class="num dn">−5.4%</div></div>
+            <div class="stat"><small>Open interest</small><div class="num">$1.07B</div></div>
+            <div class="stat"><small>24h volume</small><div class="num">$803M</div></div>
+          </div>
+          <div class="tbl"><table>
+            <tr><th>Wallet</th><th>Side</th><th class="r">Size</th><th class="r">Entry</th><th class="r">uPnL</th></tr>
+            <tr><td class="mono">0x7a3f…8d05</td><td><span class="tag long">LONG</span></td><td class="r num">$48.2M</td><td class="r num">3,288.4</td><td class="r num up">+6.1M</td></tr>
+            <tr><td class="mono">0x91c2…04ee</td><td><span class="tag long">LONG</span></td><td class="r num">$31.7M</td><td class="r num">3,355.0</td><td class="r num up">+2.0M</td></tr>
+            <tr><td class="mono">0x5be0…77a1</td><td><span class="tag short">SHORT</span></td><td class="r num">$22.9M</td><td class="r num">3,502.7</td><td class="r num up">+1.9M</td></tr>
+          </table></div>
+          <div class="take"><b>Take —</b> Negative funding plus rising OI favors a short squeeze above 3,450. Invalidation: a daily close under 3,320.</div>
+          <div class="rcpt mono"><span><b>Model</b> Claude Haiku 4.5</span><span><b>Cost</b> $0.0028</span><span><b>Sent upstream</b> question only</span></div>
+        </div></div>
+    </div></div>
+    <div class="comp"><div class="in">Ask about funding, positions, or paste an Elysium token address…</div>
+      <div class="row"><span>Claude Haiku 4.5 ⌄</span><span class="pill" style="height:20px;font-size:10.5px">Identity stripped</span><span class="send"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div></div>
+  </main>
+  <aside class="right">
+    <div class="tabs"><div class="tab on">ETH</div><div class="tab">BTC</div><div class="tab">HYPE</div><div class="tab">SOL</div></div>
+    <div class="px"><small style="color:var(--faint)" class="mono">ETH-PERP</small><div class="big num">$3,418.20</div><div class="num dn" style="font-size:12px">−0.38% · 24h</div></div>
+    <svg viewBox="0 0 360 120" width="360" height="120" style="margin-top:4px"><polyline fill="none" stroke="#f0586b" stroke-width="1.5" points="0,40 20,46 40,38 60,52 80,60 100,54 120,70 140,66 160,80 180,74 200,90 220,84 240,78 260,92 280,86 300,96 320,90 340,98 360,92"/><line x1="0" y1="119" x2="360" y2="119" stroke="#1e2227"/></svg>
+    <div class="mini mono"><div><small>Funding / h</small><span class="dn">−0.0006%</span></div><div><small>Annualized</small><span class="dn">−5.4%</span></div><div><small>Open interest</small>$1.07B</div><div><small>24h volume</small>$803.5M</div></div>
+    <div class="sec"><span>Session</span></div>
+    <div class="bal"><span>Balance</span><span class="num" style="color:var(--fg)">$24.18</span></div>
+    <div class="bal"><span>Spent</span><span class="num" style="color:var(--fg)">$0.0028</span></div>
+    <div class="sec" style="margin-top:12px"><span>Last request upstream</span></div>
+    <div class="bal"><span>Wallet address</span><span class="mono up">removed</span></div>
+    <div class="bal"><span>IP address</span><span class="mono up">removed</span></div>
+    <div class="bal"><span>Device</span><span class="mono up">removed</span></div>
+    <div class="bal"><span>Your question</span><span class="mono" style="color:var(--fg)">sent</span></div>
+  </aside>
+</div></body></html>

@@ -1,0 +1,106 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  body { margin: 0; background: #0b0c0e; color: #e8eaed; font-family: "Geist", "Segoe UI", system-ui, sans-serif; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 28px; }
+  .card { border: 1px solid rgba(255,255,255,.08); border-radius: 16px; background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01)); padding: 22px; }
+  .tag { font: 500 11px/1 ui-monospace, Consolas, monospace; letter-spacing: .2em; text-transform: uppercase; color: #8a919b; }
+  .big { height: 220px; display: grid; place-items: center; margin: 16px 0; border-radius: 12px;
+         background: radial-gradient(60% 70% at 50% 45%, rgba(80,64,240,.22), transparent 70%), #08080b; }
+  .big svg { width: 132px; height: 132px; }
+  .bar { display: flex; align-items: center; gap: 10px; height: 52px; padding: 0 14px; border-radius: 10px; background: rgba(11,12,14,.9); border: 1px solid rgba(255,255,255,.06); }
+  .bar svg { width: 24px; height: 24px; }
+  .bar b { font-weight: 600; font-size: 15px; letter-spacing: -.01em; }
+  .bar .sp { flex: 1; }
+  .fav { display: flex; gap: 10px; align-items: center; margin-top: 12px; font: 11px ui-monospace, Consolas, monospace; color: #636b75; }
+  .fav span.t { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px 8px 0 0; background: #1c2025; color: #c9cdd3; font-family: "Segoe UI", sans-serif; }
+  .fav svg { width: 16px; height: 16px; }
+  h3 { margin: 6px 0 0; font-weight: 400; font-size: 20px; letter-spacing: -.02em; }
+  p { margin: 6px 0 0; color: #8a919b; font-size: 13px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <radialGradient id="lav" cx="35%" cy="30%" r="80%">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset=".3" stop-color="#cfc9ff" />
+      <stop offset=".7" stop-color="#7c74ff" />
+      <stop offset="1" stop-color="#3a2fb8" />
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b4adff" stop-opacity="0" />
+      <stop offset=".55" stop-color="#e6e3ff" />
+      <stop offset="1" stop-color="#ffffff" />
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.6" result="b" />
+      <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+
+    <!-- A: Eclipse. A dark disc slides over a lit one; only the rim stays visible. -->
+    <symbol id="eclipse" viewBox="0 0 48 48">
+      <circle cx="24" cy="24" r="16" fill="url(#lav)" filter="url(#glow)" />
+      <circle cx="28.5" cy="20.5" r="15" fill="#0b0c0e" />
+    </symbol>
+
+    <!-- B: Orb. The hero sphere with its ring, back half dimmed. -->
+    <symbol id="orb" viewBox="0 0 48 48">
+      <ellipse cx="24" cy="24" rx="21" ry="7" transform="rotate(-18 24 24)" fill="none" stroke="#b4adff" stroke-opacity=".35" stroke-width="1.6" />
+      <circle cx="24" cy="24" r="12.5" fill="url(#lav)" />
+      <path d="M3.6 30.2A21 7 -18 0 0 44.4 17.8" transform="rotate(0)" fill="none" stroke="#e6e3ff" stroke-width="1.8" stroke-linecap="round" filter="url(#glow)" />
+    </symbol>
+
+    <!-- C: Closed eye. The lid is shut; nothing looks at you. -->
+    <symbol id="eye" viewBox="0 0 48 48">
+      <path d="M7 21c5 8 11 11.5 17 11.5S36 29 41 21" fill="none" stroke="#cfc9ff" stroke-width="3" stroke-linecap="round" filter="url(#glow)" />
+      <path d="M12.5 28.5 9.5 33M19 31.6l-1.4 5M29 31.6l1.4 5M35.5 28.5l3 4.5" stroke="#8a80ff" stroke-width="2.4" stroke-linecap="round" />
+    </symbol>
+
+    <!-- D: Beam U. A U monogram with a column of light falling through its centre. -->
+    <symbol id="beamu" viewBox="0 0 48 48">
+      <path d="M13 9v15a11 11 0 0 0 22 0V9" fill="none" stroke="#cfc9ff" stroke-width="3.6" stroke-linecap="round" />
+      <rect x="22.4" y="4" width="3.2" height="27" rx="1.6" fill="url(#beam)" filter="url(#glow)" />
+      <ellipse cx="24" cy="31.5" rx="5.5" ry="1.6" fill="#e6e3ff" opacity=".55" filter="url(#glow)" />
+    </symbol>
+  </defs>
+</svg>
+
+<div class="grid">
+  <div class="card">
+    <div class="tag">A · Eclipse</div>
+    <h3>Hidden light</h3>
+    <p>A dark disc covers a lit one, leaving only the rim. Reads as "unseen" at any size.</p>
+    <div class="big"><svg><use href="#eclipse" /></svg></div>
+    <div class="bar"><svg><use href="#eclipse" /></svg><b>Unseen</b><span class="sp"></span></div>
+    <div class="fav"><span class="t"><svg><use href="#eclipse" /></svg>Unseen</span> favicon</div>
+  </div>
+  <div class="card">
+    <div class="tag">B · Orb</div>
+    <h3>The hero object</h3>
+    <p>The ringed sphere from the landing page, as a mark. Ties the brand to the main visual.</p>
+    <div class="big"><svg><use href="#orb" /></svg></div>
+    <div class="bar"><svg><use href="#orb" /></svg><b>Unseen</b><span class="sp"></span></div>
+    <div class="fav"><span class="t"><svg><use href="#orb" /></svg>Unseen</span> favicon</div>
+  </div>
+  <div class="card">
+    <div class="tag">C · Closed eye</div>
+    <h3>Nobody's watching</h3>
+    <p>A shut eyelid with lashes. The most literal; friendly, but less "trading terminal".</p>
+    <div class="big"><svg><use href="#eye" /></svg></div>
+    <div class="bar"><svg><use href="#eye" /></svg><b>Unseen</b><span class="sp"></span></div>
+    <div class="fav"><span class="t"><svg><use href="#eye" /></svg>Unseen</span> favicon</div>
+  </div>
+  <div class="card">
+    <div class="tag">D · Beam U</div>
+    <h3>Monogram in the light</h3>
+    <p>A "U" with the page's light column falling through it. Most distinctive letterform.</p>
+    <div class="big"><svg><use href="#beamu" /></svg></div>
+    <div class="bar"><svg><use href="#beamu" /></svg><b>Unseen</b><span class="sp"></span></div>
+    <div class="fav"><span class="t"><svg><use href="#beamu" /></svg>Unseen</span> favicon</div>
+  </div>
+</div>
+</body>
+</html>

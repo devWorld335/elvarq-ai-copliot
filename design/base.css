@@ -1,0 +1,8 @@
+@font-face { font-family: "Geist"; src: url("../node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2"); font-weight: 100 900; }
+@font-face { font-family: "GeistMono"; src: url("../node_modules/@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2"); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1440px; height: 900px; overflow: hidden; }
+body { font-family: "Geist", system-ui, sans-serif; -webkit-font-smoothing: antialiased; font-size: 13px; line-height: 1.5; }
+.mono, .num { font-family: "GeistMono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+button { font: inherit; color: inherit; background: none; border: 0; }
+svg { display: block; }
